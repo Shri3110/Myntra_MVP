@@ -7,6 +7,7 @@ import { calculateFitConfidence } from '../services/fitEngine';
 const router = Router();
 
 const getMockUrl = () => process.env.MOCK_SERVICES_URL || 'http://127.0.0.1:3001';
+const getAiEngineUrl = () => process.env.AI_ENGINE_URL || 'http://127.0.0.1:8000';
 
 router.get('/:userId', async (req: Request, res: Response) => {
   const { userId } = req.params;
@@ -145,7 +146,7 @@ router.get('/details/:userId/:sku', async (req: Request, res: Response) => {
     // 3. Fetch Styling Recommendations (AI Engine)
     let styling = [];
     try {
-      const stylingRes = await axios.post('http://127.0.0.1:8000/api/styling-recommendations', {
+      const stylingRes = await axios.post(`${getAiEngineUrl()}/api/styling-recommendations`, {
         sku,
         userProfile: { heightCm: 160, weightKg: 60, usualSize: 'M', bodyType: 'Average' } // Mock profile
       });
